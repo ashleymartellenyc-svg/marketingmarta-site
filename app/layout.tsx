@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "The Marketing Marta — Performance Creative Strategist for Apps & Startups",
   description:
     "Freelance performance creative strategist helping apps, SaaS, and growth-stage startups turn paid social into a real growth channel.",
+  openGraph: {
+    images: [{ url: "/og-blank.png", width: 1, height: 1 }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
