@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
@@ -13,7 +13,7 @@ export interface Testimonial {
 
 function StarRating({ count }: { count: number }) {
   return (
-    <div className="flex gap-0.5 mb-3">
+    <div className="flex justify-center gap-0.5 mb-4">
       {Array.from({ length: count }).map((_, i) => (
         <Star key={i} size={12} fill="#B33A2C" className="text-cherry" />
       ))}
@@ -24,28 +24,28 @@ function StarRating({ count }: { count: number }) {
 function TestCard({ t, isCenter }: { t: Testimonial; isCenter: boolean }) {
   return (
     <div
-      className={`rounded-sm p-5 md:p-6 flex flex-col w-full transition-colors duration-300 ${
+      className={`rounded-sm p-6 md:p-8 flex flex-col w-full text-center transition-colors duration-500 ${
         isCenter ? "bg-cream border border-cherry/20 shadow-sm" : "bg-brown/5"
       }`}
     >
       <StarRating count={t.stars} />
       <p
-        className={`font-sans leading-relaxed mb-4 transition-all duration-300 ${
-          isCenter ? "text-sm text-ink" : "text-xs text-brown/50"
+        className={`font-sans leading-relaxed mb-4 transition-colors duration-500 ${
+          isCenter ? "text-[15px] text-ink" : "text-[15px] text-brown/50"
         }`}
       >
         "{t.quote}"
       </p>
       <div className="mt-auto">
         <p
-          className={`font-sans font-semibold text-xs transition-colors duration-300 ${
+          className={`font-sans font-semibold text-sm transition-colors duration-500 ${
             isCenter ? "text-ink" : "text-brown/40"
           }`}
         >
           {t.name}
         </p>
         <p
-          className={`font-sans text-xs transition-colors duration-300 ${
+          className={`font-sans text-xs transition-colors duration-500 ${
             isCenter ? "text-brown" : "text-brown/30"
           }`}
         >
@@ -56,7 +56,6 @@ function TestCard({ t, isCenter }: { t: Testimonial; isCenter: boolean }) {
   );
 }
 
-const SNAP_COOLDOWN = 450;
 
 export default function TestimonialCarousel({
   testimonials,
@@ -64,7 +63,6 @@ export default function TestimonialCarousel({
   testimonials: Testimonial[];
 }) {
   const [center, setCenter] = useState(0);
-  const lastSnapRef = useRef<number>(0);
   const n = testimonials.length;
   const mod = (x: number) => ((x % n) + n) % n;
 
@@ -75,7 +73,7 @@ export default function TestimonialCarousel({
     return Math.max(-2, Math.min(2, raw));
   };
 
-  const getX = (offset: number) => offset * 310;
+  const getX = (offset: number) => offset * 380;
   const getScale = (offset: number) =>
     offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.72 : 0.52;
   const getOpacity = (offset: number) =>
@@ -87,7 +85,7 @@ export default function TestimonialCarousel({
       {/* Desktop — 3D perspective carousel */}
       <div
         className="hidden md:block relative overflow-hidden"
-        style={{ perspective: "1200px", height: 680 }}
+        style={{ perspective: "1200px", height: 520 }}
       >
         {testimonials.map((t, i) => {
           const offset = getOffset(i);
@@ -99,8 +97,8 @@ export default function TestimonialCarousel({
               className="absolute top-0"
               style={{
                 left: "50%",
-                width: 290,
-                marginLeft: -145,
+                width: 340,
+                marginLeft: -170,
                 pointerEvents: isAdj ? "auto" : "none",
                 cursor: isAdj ? "pointer" : "default",
               }}
@@ -111,16 +109,8 @@ export default function TestimonialCarousel({
                 rotateY: offset * -4,
                 zIndex: getZ(offset),
               }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              onMouseEnter={() => {
-                if (isAdj) {
-                  const now = Date.now();
-                  if (now - lastSnapRef.current >= SNAP_COOLDOWN) {
-                    lastSnapRef.current = now;
-                    setCenter(i);
-                  }
-                }
-              }}
+              transition={{ type: "spring", stiffness: 140, damping: 22, mass: 0.9 }}
+              onClick={() => { if (isAdj) setCenter(i); }}
             >
               <TestCard t={t} isCenter={isCenter} />
             </motion.div>
@@ -154,15 +144,24 @@ export default function TestimonialCarousel({
         </div>
       </div>
 
-      {/* Dots */}
-      <div className="flex justify-center gap-2 mt-6">
+      {/* Arrows + dots */}
+      <div className="hidden md:flex items-center justify-center gap-5 mt-4">
+        <button onClick={() => setCenter(mod(center - 1))} aria-label="Previous testimonial" className="h-9 w-9 rounded-full border border-brown/25 text-brown hover:border-cherry hover:text-cherry transition-colors">←</button>
+        <div className="flex gap-2">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCenter(i)}
+              aria-label={`Testimonial ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === center ? "w-6 bg-cherry" : "w-2 bg-brown/25"}`}
+            />
+          ))}
+        </div>
+        <button onClick={() => setCenter(mod(center + 1))} aria-label="Next testimonial" className="h-9 w-9 rounded-full border border-brown/25 text-brown hover:border-cherry hover:text-cherry transition-colors">→</button>
+      </div>
+      <div className="md:hidden flex justify-center gap-2 mt-6">
         {testimonials.map((_, i) => (
-          <div
-            key={i}
-            className={`h-1 rounded-full transition-all duration-300 ${
-              i === center ? "w-6 bg-cherry" : "w-2 bg-brown/25"
-            }`}
-          />
+          <div key={i} className={`h-1 rounded-full transition-all duration-300 ${i === center ? "w-6 bg-cherry" : "w-2 bg-brown/25"}`} />
         ))}
       </div>
     </div>

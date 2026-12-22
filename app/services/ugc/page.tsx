@@ -10,6 +10,9 @@ import type { Testimonial } from "@/components/TestimonialCarousel";
 import Accordion from "@/components/Accordion";
 import ClientLogo from "@/components/ClientLogo";
 import SponsoredContentSection from "@/components/SponsoredContentSection";
+import BrandLane from "@/components/BrandLane";
+import UGCExamples from "@/components/UGCExamples";
+import PhoneReel from "@/components/PhoneReel";
 import { useLocale } from "@/lib/useLocale";
 import { t } from "@/lib/t";
 
@@ -32,12 +35,6 @@ const testimonials: Testimonial[] = [
     company: "Immerse VR",
     stars: 5,
     quote: "At Immerse, we partnered with Marta to create organic content and compelling ads to target language learners in the US, Mexico, and South America. Marta's ability to speak multiple languages, create and deliver content on time, and work strategically with our in-house team to iterate on the fly was a key driver for our success. During our partnership, we saw our Member count grow more than 2x and there's no doubt Marta's content played a role!",
-  },
-  {
-    name: "Albert San",
-    company: "Femly",
-    stars: 5,
-    quote: "Honestly the ROI on videos made by her is so much better than we have seen from other creators. Basically you get what you pay for... She even makes a boring script sound engaging with clever editing and speaking style. We made 4 different videos with her and plan to make many more. Stats of her videos VS our other ones on average: ROAS other: 3.2 vs Marta: 4.4 / Scroll stop other: 32% vs Marta: 37% / CTR other: 1.2% vs Marta: 1.6%.",
   },
   {
     name: "Samantha S.",
@@ -149,7 +146,7 @@ export default function UGCPage() {
   ];
 
   return (
-    <main>
+    <main className="overflow-x-clip">
       <div className="max-w-[1400px] mx-auto px-6 md:px-8 pt-20 md:pt-28">
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mb-10">
@@ -158,55 +155,29 @@ export default function UGCPage() {
           </Link>
         </motion.div>
 
-        {/* Intro + Video */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start mb-16 pb-16 border-b border-brown/15">
-
-          {/* Left: text */}
-          <div className="flex-1 min-w-0">
-            {/* Header */}
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }} className="mb-14">
-              <p className="font-sans text-xs tracking-[0.22em] uppercase text-cherry mb-5 flex items-center gap-2">
-                <RotatingAsterisk size="text-xs" />
-                {t("ugc.tag", locale)}
-              </p>
-              <h1 className="font-sans font-bold text-display-lg text-ink mb-8">{t("ugc.title", locale)}</h1>
-              <p className="font-sans text-lg text-brown leading-relaxed mb-5">{t("ugc.intro1", locale)}</p>
-              <p className="font-sans text-lg text-brown leading-relaxed">{t("ugc.intro2", locale)}</p>
-            </motion.div>
-
-            {/* What I do — desktop only (sits in left column beside video) */}
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 }} className="hidden lg:block">
-              <h2 className="font-sans font-semibold text-2xl text-ink mb-6">{t("ugc.whatTitle", locale)}</h2>
-              <p className="font-sans text-base text-brown leading-relaxed mb-5">{t("ugc.what1", locale)}</p>
-              <p className="font-sans text-base text-brown leading-relaxed">{t("ugc.what2", locale)}</p>
-            </motion.div>
+        {/* Hero: copy left, phone right */}
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-6 pb-8 md:pb-12">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }} className="text-center md:text-left md:pl-6 lg:pl-16 order-2 md:order-1">
+            <p className="font-sans text-xs tracking-[0.22em] uppercase text-cherry mb-5 flex items-center justify-center md:justify-start gap-2">
+              <RotatingAsterisk size="text-xs" />
+              {t("ugc.tag", locale)}
+            </p>
+            <h1 className="font-sans font-bold text-ink mb-8" style={{ fontSize: "clamp(4rem, 10vw, 8rem)", lineHeight: 0.95, letterSpacing: "-0.03em" }}>{t("ugc.title", locale)}</h1>
+            <Link href={lp("/contact")} className="inline-block px-7 py-3.5 bg-cherry text-cream font-sans font-medium text-sm tracking-wide rounded hover:bg-ink transition-colors duration-200">
+              {t("common.getInTouch", locale)}
+            </Link>
+          </motion.div>
+          <div className="order-1 md:order-2">
+            <PhoneReel />
           </div>
-
-          {/* Right: UGC reel video */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full lg:w-auto shrink-0 lg:self-start"
-          >
-            <video
-              src="/videos/ugc-carousel.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              style={{ width: 220, maxWidth: "100%", borderRadius: 12, display: "block", margin: "0 auto" }}
-            />
-          </motion.div>
-
-          {/* What I do — mobile only (appears after video) */}
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 }} className="lg:hidden w-full">
-            <h2 className="font-sans font-semibold text-2xl text-ink mb-6">{t("ugc.whatTitle", locale)}</h2>
-            <p className="font-sans text-base text-brown leading-relaxed mb-5">{t("ugc.what1", locale)}</p>
-            <p className="font-sans text-base text-brown leading-relaxed">{t("ugc.what2", locale)}</p>
-          </motion.div>
-
         </div>
+
+      </div>
+
+      <BrandLane />
+
+
+      <div className="max-w-[1400px] mx-auto px-6 md:px-8 pt-16 md:pt-20">
 
         {/* Brands */}
         <div className="mb-16 pb-16 border-b border-brown/15">
@@ -215,16 +186,37 @@ export default function UGCPage() {
           </motion.h2>
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45 }}>
             <BrandsGrid />
+            <UGCExamples />
           </motion.div>
         </div>
 
         {/* Testimonials */}
         <div className="mb-16 pb-16 border-b border-brown/15">
-          <motion.h2 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4 }} className="font-sans font-semibold text-2xl text-ink mb-10">
+          <motion.h2 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4 }} className="font-sans font-semibold text-2xl text-ink mb-10 text-center">
             {t("ugc.testimonialsTitle", locale)}
           </motion.h2>
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45 }}>
             <TestimonialCarousel testimonials={testimonials} />
+          </motion.div>
+        </div>
+
+        {/* What I do */}
+        <div className="mb-16 pb-16 border-b border-brown/15">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.45 }}>
+            <h2 className="font-sans font-semibold text-2xl text-ink mb-10 text-center">{t("ugc.whatTitle", locale)}</h2>
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+              {["what1", "what2"].map((k) => (
+                <p key={k} className="rounded-sm border border-brown/15 bg-white/40 p-7 md:p-9 font-sans text-base md:text-lg text-brown leading-relaxed">{t(`ugc.${k}`, locale)}</p>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+              <span className="font-sans text-xs tracking-[0.15em] uppercase text-brown mr-1">{t("ugc.languagesLabel", locale)}</span>
+              {["lang1", "lang2", "lang3", "lang4"].map((k) => (
+                <span key={k} className="px-4 py-1.5 rounded-full border border-cherry/30 bg-cherry/5 font-sans text-sm font-medium text-ink">
+                  {t(`ugc.${k}`, locale)}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
 
@@ -237,9 +229,10 @@ export default function UGCPage() {
 
         {/* FAQ */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="mb-16 pb-16 border-b border-brown/15">
-          <h2 className="font-sans font-semibold text-2xl text-ink mb-10">{t("ugc.faqTitle", locale)}</h2>
-          <div className="max-w-2xl">
-            <Accordion items={faqItems} />
+          <h2 className="font-sans font-semibold text-2xl text-ink mb-10 text-center">{t("ugc.faqTitle", locale)}</h2>
+          <div className="grid md:grid-cols-2 md:gap-x-16">
+            <Accordion items={faqItems.slice(0, 2)} />
+            <Accordion items={faqItems.slice(2)} />
           </div>
         </motion.div>
 

@@ -161,7 +161,7 @@
     "intro2": "Przeszłam do strategii. Teraz wnoszę instynkty twórcy do każdego briefu, który piszę — czy jestem osobą przed kamerą czy nie — skrypty, które nie brzmią jak skrypty, hooki zakorzenione w psychologii konsumenckiej, formaty, które naprawdę konwertują.",
     "whatTitle": "Co robię",
     "what1": "Piszę, kręcę, montuję i dostarczam gotowy ad creative w stylu UGC end-to-end. Skrypty i koncepty mogą pochodzić ode mnie lub z Twojego briefu — pracuję w obu kierunkach. Jeśli potrzebujesz tylko surowego materiału i chcesz montować we własnym zakresie, to też jest opcja.",
-    "what2": "Każdy materiał jest zbudowany na łuku hook → demonstracja → konwersja, zakorzeniony w prawdziwych badaniach odbiorców i wyprodukowany w formatach, które Twój media buyer może faktycznie testować. Dostępny w języku angielskim i polskim.",
+    "what2": "Każdy materiał jest zbudowany na łuku hook → demonstracja → konwersja, zakorzeniony w prawdziwych badaniach odbiorców i wyprodukowany w formatach, które Twój media buyer może faktycznie testować.",
     "brandsTitle": "Wybrane marki, z którymi współpracowałam",
     "testimonialsTitle": "Co mówią klienci",
     "watchSample": "Obejrzyj próbkę →",
@@ -181,7 +181,14 @@
     "faq4q": "Jaka jest Twoja polityka praw do wykorzystania Twoich treści w płatnych reklamach?",
     "faq4a": "Prawa do wykorzystania są wliczone w moje wynagrodzenie i obejmują okres, którego potrzebujesz. Uzgodnimy ten okres przed kickoffem.",
     "ctaTitle": "Potrzebujesz UGC, które naprawdę konwertuje?",
-    "ctaSubtext": "Napisz mi o swojej marce i celach"
+    "ctaSubtext": "Napisz mi o swojej marce i celach",
+    "languagesLabel": "Tworzę po",
+    "lang1": "angielsku",
+    "lang2": "polsku",
+    "lang3": "hiszpańsku",
+    "lang4": "tajsku",
+    "phoneHint": "Dotknij telefon, aby przewinąć",
+    "mediaKit": "Media kit"
   },
   "about": {
     "role": "Performance Creative Strategist",

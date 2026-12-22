@@ -161,7 +161,7 @@
     "intro2": "So I moved into strategy. Now I bring my creator-side instincts to every brief I write, regardless of whether I'm the on-camera talent or not — scripts that don't sound like scripts, hooks rooted in consumer psychology, formats that actually convert.",
     "whatTitle": "What I do",
     "what1": "I write, film, edit, and deliver finished UGC-style ad creative end-to-end. Scripts and concepts can come from me or from your brief — I work both ways. If you only need raw footage and want to handle editing in-house, that's an option too.",
-    "what2": "Every piece is built around a hook → demonstration → conversion arc, anchored in real audience research, and produced in formats your media buyer can actually test. Available in English and Polish.",
+    "what2": "Every piece is built around a hook → demonstration → conversion arc, anchored in real audience research, and produced in formats your media buyer can actually test.",
     "brandsTitle": "Some brands I've worked with",
     "testimonialsTitle": "What clients say",
     "watchSample": "Watch sample →",
@@ -181,7 +181,14 @@
     "faq4q": "What's your usage rights policy for paid ads?",
     "faq4a": "Usage rights are built into my fee and scoped to the length of usage you need. We'll align on the period before kickoff.",
     "ctaTitle": "Need UGC that actually converts?",
-    "ctaSubtext": "Tell me about your brand and what you're running."
+    "ctaSubtext": "Tell me about your brand and what you're running.",
+    "languagesLabel": "I create in",
+    "lang1": "English",
+    "lang2": "Polish",
+    "lang3": "Spanish",
+    "lang4": "Thai",
+    "phoneHint": "Tap the phone to swipe",
+    "mediaKit": "Media kit"
   },
   "about": {
     "role": "Performance Creative Strategist",

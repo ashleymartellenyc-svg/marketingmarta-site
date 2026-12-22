@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@nomadicmarta · Creator Media Kit</title>
+<meta name="description" content="Creator media kit for @nomadicmarta: audience, stats, top content and partnership options.">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@700,600,500,400&display=swap">
+<style>
+:root{--cherry:#B33A2C;--cream:#FAF6F0;--ink:#1A1612;--brown:#8B6F47;--line:rgba(139,111,71,.25)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'General Sans',Inter,system-ui,-apple-system,sans-serif;line-height:1.55;overflow-x:hidden}
+.page{max-width:1240px;margin:0 auto;padding:56px 32px 72px}
+p{color:var(--brown);font-size:16px}
+a{color:inherit}
+section{margin-top:72px}
+.sh{text-align:center;margin-bottom:30px}
+.sh h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cherry);font-weight:600;display:inline-block;padding:0 18px;position:relative}
+.sh h2:before,.sh h2:after{content:"";position:absolute;top:50%;width:min(18vw,200px);height:1px;background:var(--line)}
+.sh h2:before{right:100%}.sh h2:after{left:100%}
+.card{background:#fff;border-top:3px solid var(--cherry);border-radius:6px;padding:24px;box-shadow:0 8px 22px -16px rgba(26,22,18,.4)}
+.card h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin-bottom:12px;font-weight:700}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cherry);margin-bottom:14px}
+h1{font-size:clamp(34px,6.2vw,76px);line-height:1;letter-spacing:-.03em;font-weight:700;white-space:nowrap}
+.tagline{font-size:22px;color:var(--brown);margin-top:20px;max-width:600px}
+.why{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);max-width:600px}
+.why small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cherry);font-weight:600;margin-bottom:8px}
+.why p{font-size:19px;line-height:1.4;font-weight:600;color:var(--ink)}
+.photo img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 26px 50px -28px rgba(26,22,18,.55)}
+
+/* about */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card p{color:var(--brown);font-size:16px}
+.ctr{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ctr p{max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips span{font-weight:600;font-size:15px;color:var(--ink);background:rgba(179,58,44,.08);border:1px solid rgba(179,58,44,.25);border-radius:999px;padding:8px 16px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.stat{background:#fff;border-top:3px solid var(--cherry);border-radius:6px;padding:20px 16px;box-shadow:0 8px 22px -16px rgba(26,22,18,.4);text-align:center}
+.stat b{display:block;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:12px;color:var(--brown);display:block;margin-top:6px}
+.src{font-size:12px;color:var(--brown);text-align:center;margin-top:16px}
+
+/* audience */
+.ptabs{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.ptab{display:flex;align-items:center;gap:9px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:#fff;border:2px solid rgba(139,111,71,.25);border-radius:999px;padding:10px 20px;cursor:pointer;transition:.2s}
+.ptab small{font-weight:500;font-size:12px;color:var(--brown)}
+.ptab:hover{border-color:var(--cherry)}
+.ptab.on{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.ptab.on small{color:rgba(255,255,255,.8)}
+.hint{display:flex;align-items:center;gap:8px;color:var(--cherry);font-weight:700;font-size:13px;animation:nudge 1.1s ease-in-out infinite}
+.hint.gone{display:none}
+@keyframes nudge{50%{transform:translateX(-8px)}}
+.donuts{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.dn{flex:0 1 calc(25% - 15px);min-width:230px;background:#fff;border-radius:6px;padding:22px 18px 18px;border-top:3px solid var(--cherry);box-shadow:0 8px 22px -16px rgba(26,22,18,.4)}
+.dn h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 14px;font-weight:700;text-align:center}
+.dn .ring{position:relative;width:170px;height:170px;margin:0 auto 16px}
+.dn svg.d{width:170px;height:170px;display:block}
+.dn path.sl{stroke:#fff;stroke-width:2;stroke-linejoin:miter;cursor:pointer;transition:opacity .15s}
+.dn.hov path.sl{opacity:.3}
+.dn.hov path.sl.act{opacity:1}
+.dn .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.dn .ctr b{font-size:28px;line-height:1.1}
+.dn .ctr span{font-size:11px;color:var(--brown);max-width:76px;line-height:1.25}
+.dn .lg{list-style:none;padding:0;margin:0 auto;font-size:13px;max-width:190px}
+.dn .lg li{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.dn .lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.dn .lg em{margin-left:auto;font-style:normal;font-weight:700;color:var(--ink)}
+.dn .lg li.act{font-weight:700}
+
+/* lane */
+.lane{background:var(--cherry);margin:0 calc(50% - 50vw);width:100vw;overflow:hidden;padding:26px 0;box-shadow:0 10px 30px -12px rgba(26,22,18,.45)}
+.track{display:flex;width:max-content;animation:lane 45s linear infinite}
+.lane:hover .track{animation-play-state:paused}
+.set{display:flex;align-items:center;flex-shrink:0}
+.li{display:flex;align-items:center;gap:56px;padding-right:56px;flex-shrink:0}
+.ll{height:calc(var(--h)*.8px);width:auto;object-fit:contain}
+.lt{color:var(--cream);font-weight:700;font-size:26px;letter-spacing:-.01em;white-space:nowrap}
+.st{color:rgba(250,246,240,.7);font-size:20px;display:inline-block;animation:spin 8s linear infinite}
+@keyframes lane{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reels{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:34px}
+.reel{flex:0 1 calc(20% - 13px);min-width:150px;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#1a1612;cursor:pointer;box-shadow:0 14px 30px -18px rgba(26,22,18,.6)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .snd{position:absolute;right:8px;bottom:8px;background:rgba(26,22,18,.7);color:#fff;border-radius:999px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px;pointer-events:none;opacity:0;transition:.2s}
+.reel:hover .snd,.reel.sound .snd{opacity:1}
+.reel .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.88);color:var(--cherry);display:flex;align-items:center;justify-content:center;font-size:16px;pointer-events:none;transition:.2s}
+.reel.playing .pl{opacity:0}
+
+/* top performing */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vid{display:flex;flex-direction:column;gap:6px;background:#fff;border-top:3px solid var(--cherry);border-radius:6px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px -16px rgba(26,22,18,.4);transition:transform .2s}
+.vid:hover{transform:translateY(-3px)}
+.vid .pl2{color:var(--cherry);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.vid b{font-size:17px;line-height:1.3}
+.vid span:last-child{font-size:14px;color:var(--brown)}
+
+/* lists */
+ul.ls{list-style:none;padding:0}
+ul.ls li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--brown);font-size:15px;display:flex;justify-content:space-between;gap:16px}
+ul.ls li b{color:var(--ink);font-weight:600}
+ul.ls li:last-child{border-bottom:none}
+.note{font-size:13px;margin-top:12px}
+
+/* contact */
+.cta{background:var(--ink);color:var(--cream);border-radius:10px;padding:48px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.cta h3{font-size:34px;line-height:1.1;margin-bottom:12px;letter-spacing:-.02em}
+.cta p{color:rgba(250,246,240,.7);font-size:15px}
+.cta .soc{margin-top:22px;font-size:14px;line-height:1.9}
+.cta .soc a{color:var(--cream)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg .full{grid-column:1/-1}
+label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,240,.65);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;color:var(--cream);background:rgba(250,246,240,.07);border:1px solid rgba(250,246,240,.25);border-radius:5px;padding:12px 14px}
+select option{color:#1a1612}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cherry);background:rgba(250,246,240,.12)}
+.btn{background:var(--cherry);color:var(--cream);border:0;padding:14px 28px;border-radius:5px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.ok{display:none;background:rgba(250,246,240,.08);border-radius:8px;padding:28px;text-align:center}
+.ok b{font-size:22px;display:block;margin-bottom:6px}
+.err{color:#ffb4a8;font-size:13px;margin-top:10px;display:none}
+.hp{position:absolute;left:-9999px}
+
+.row6{flex-wrap:nowrap;gap:12px}
+.row6 .reel{flex:1 1 0;min-width:0}
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .dn{flex-basis:calc(50% - 10px)}
+ .reel{flex-basis:calc(33.333% - 11px)}
+ .cols3{grid-template-columns:1fr 1fr}
+ .cta{grid-template-columns:1fr;padding:34px}
+}
+@media(max-width:720px){
+ .page{padding:36px 18px 56px}
+ section{margin-top:54px}
+ .hero{grid-template-columns:1fr;gap:30px}
+ .photo{order:-1}
+ .photo img{max-width:260px}
+ .cols2,.cols3{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .vids{grid-template-columns:1fr}
+ .dn{flex-basis:100%}
+ .reel{flex-basis:calc(50% - 8px)}
+ .row6{overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;padding-bottom:6px}
+ .row6 .reel{flex:0 0 118px;scroll-snap-align:start}
+ .fg{grid-template-columns:1fr}
+ .sh h2:before,.sh h2:after{display:none}
+}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.done{transition:transform .2s ease,opacity .2s;transition-delay:0s}
+.vid.rv.done:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.track,.st,.hint{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+ <div>
+  <div class="eyebrow">✶ Creator media kit · Updated December 2026</div>
+  <h1>@nomadicmarta</h1>
+  <p class="tagline">A Polish girl living in Chiang Mai, Thailand with her British boyfriend, sharing real life and travel as a digital nomad.</p>
+  <div class="why"><small>Why work with me</small><p>Reach a global, multicultural audience, mostly aged 25 to 44, through real-life travel and relationship content.</p></div>
+ </div>
+ <div class="photo"><img src="profile.jpg" alt="Marta in Chiang Mai"></div>
+</header>
+
+<section>
+ <div class="cols2">
+  <div class="card ctr">
+   <h3>About</h3>
+   <p>I'm Marta, a Polish creator living in Chiang Mai, Thailand with my British boyfriend. My audience on @nomadicmarta is built around discovering places and experiences across Asia, from life in Thailand and travel to remote work and the digital nomad life. I'm also a UGC creator and creative strategist.</p>
+  </div>
+  <div class="card ctr">
+   <h3>What I post about</h3>
+   <div class="chips"><span>Life in Thailand</span><span>Travel</span><span>Digital nomad and remote work</span><span>Multicultural relationship</span><span>Polish culture and heritage</span><span>Healthy cooking and meal prep</span><span>Muay Thai</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="sh"><h2>Reach and engagement</h2></div>
+ <div class="stats">
+  <div class="stat"><b class="cu" data-t="12.8" data-d="1" data-s="K">0K</b><span>Followers, Instagram + TikTok</span></div>
+  <div class="stat"><b class="cu" data-t="782" data-d="0" data-s="K">0K</b><span>Views in 90 days</span></div>
+  <div class="stat"><b class="cu" data-t="4.6" data-d="1" data-s="%">0%</b><span>Instagram engagement rate</span></div>
+  <div class="stat"><b class="cu" data-t="3.8" data-d="1" data-s="%">0%</b><span>TikTok engagement rate</span></div>
+  <div class="stat"><b class="cu" data-t="6.5" data-d="1" data-s="K">0K</b><span>Instagram shares, 90 days</span></div>
+  <div class="stat"><b class="cu" data-t="1.7" data-d="1" data-s="K">0K</b><span>Instagram saves, 90 days</span></div>
+ </div>
+ <p class="src">Last 90 days, as of December 2026. Source: Instagram Insights and TikTok Analytics.</p>
+</section>
+
+<section>
+ <div class="sh"><h2>Audience</h2></div>
+ <div class="ptabs">
+  <button class="ptab on" data-p="ig" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram<small>5.9K followers</small></button>
+  <button class="ptab" data-p="tt" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>TikTok<small>6.9K followers</small></button>
+  <span class="hint" id="hint"><svg viewBox="0 0 40 24" width="40" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 12H4M12 4 4 12l8 8"/></svg>Tap to switch</span>
+ </div>
+ <div class="donuts" id="donuts"></div>
+ <p class="src">Hover or tap a slice to see the number.</p>
+</section>
+
+<section>
+ <div class="sh"><h2>Sponsored work</h2></div>
+ <div class="reels" id="sponsored"></div>
+</section>
+
+<section>
+ <div class="sh"><h2>UGC work</h2></div>
+ <div class="lane"><div class="track" id="track"></div></div>
+ <div class="reels row6" id="reels"></div>
+</section>
+
+<section>
+ <div class="sh"><h2>Top performing</h2></div>
+ <div class="vids">
+  <a class="vid" href="https://www.tiktok.com/@nomadicmarta/video/7402657614519127329" target="_blank" rel="noopener"><span class="pl2">▶ TikTok</span><b>My boyfriend's 2-star review gets him a free meal</b><span>1.2M views</span></a>
+  <a class="vid" href="https://www.tiktok.com/@nomadicmarta/video/7465757767039569174" target="_blank" rel="noopener"><span class="pl2">▶ TikTok</span><b>Is this a sea lice??</b><span>746.1K views</span></a>
+  <a class="vid" href="https://www.tiktok.com/@nomadicmarta/video/7360397004343708961" target="_blank" rel="noopener"><span class="pl2">▶ TikTok</span><b>Albania's turquoise beaches</b><span>544.8K views</span></a>
+  <a class="vid" href="https://www.instagram.com/reels/DgUi_8uTfLb/" target="_blank" rel="noopener"><span class="pl2">▶ Instagram</span><b>A Polish wedding, after alcohol</b><span>144.1K views</span></a>
+  <a class="vid" href="https://www.instagram.com/reels/C6loc3SIJ5L/" target="_blank" rel="noopener"><span class="pl2">▶ Instagram</span><b>Driving in Albania</b><span>403.2K views</span></a>
+  <a class="vid" href="https://www.instagram.com/reels/C3Vg-Quo82_/" target="_blank" rel="noopener"><span class="pl2">▶ Instagram</span><b>How restaurant bills work in Montenegro</b><span>972.3K views</span></a>
+ </div>
+</section>
+
+<section>
+ <div class="sh"><h2>Working together</h2></div>
+ <div class="cols3">
+  <div class="card">
+   <h3>Partnership options</h3>
+   <ul class="ls">
+    <li><b>TikTok video</b></li>
+    <li><b>Instagram Reel</b></li>
+    <li><b>Instagram Story set</b></li>
+    <li><b>Reel + TikTok bundle</b></li>
+    <li><b>Multi-post campaign</b></li>
+   </ul>
+   <p class="note">Everything is quoted per project.</p>
+  </div>
+  <div class="card">
+   <h3>Add-ons</h3>
+   <ul class="ls">
+    <li><b>Link in bio</b></li>
+    <li><b>Raw footage</b></li>
+    <li><b>ManyChat comment automation</b></li>
+   </ul>
+   <p class="note">Priced separately.</p>
+  </div>
+  <div class="card">
+   <h3>How we work</h3>
+   <ul class="ls">
+    <li><b>I handle</b><span>Concept, filming, editing, posting</span></li>
+    <li><b>Turnaround</b><span>About 1 week</span></li>
+    <li><b>Revisions</b><span>1 round included</span></li>
+    <li><b>Payment</b><span>50% upfront, 50% after delivery</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="cta">
+  <div>
+   <h3>Let's work together.</h3>
+   <p>Tell me about your brand and what you have in mind. I'll reply within a few days.</p>
+   <div class="soc">hi@themarketingmarta.com<br>Instagram <a href="https://www.instagram.com/nomadicmarta/" target="_blank" rel="noopener">@nomadicmarta</a><br>TikTok <a href="https://www.tiktok.com/@nomadicmarta" target="_blank" rel="noopener">@nomadicmarta</a></div>
+  </div>
+  <div>
+   <form id="kitform" novalidate>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="_subject" value="Media kit inquiry">
+    <input type="hidden" name="source" value="media-kit">
+    <div class="fg">
+     <div><label for="f-name">Your name</label><input id="f-name" name="name" required></div>
+     <div><label for="f-brand">Brand</label><input id="f-brand" name="brand" required></div>
+     <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
+     <div class="full"><label for="f-int">I'm interested in</label>
+      <select id="f-int" name="interested_in" required>
+       <option value="">Choose one</option>
+       <option>TikTok video</option><option>Instagram Reel</option><option>Instagram Story set</option><option>Reel + TikTok bundle</option><option>Multi-post campaign</option><option>Not sure yet</option>
+      </select></div>
+     <div class="full"><label for="f-msg">About the campaign</label><textarea id="f-msg" name="message" required></textarea></div>
+     <div class="full"><label for="f-time">Timing (optional)</label><input id="f-time" name="timing" placeholder="e.g. launching in February"></div>
+    </div>
+    <div style="margin-top:18px"><button class="btn" id="send" type="submit">Send inquiry</button></div>
+    <div class="err" id="err">Something went wrong. Please check the fields or email hi@themarketingmarta.com.</div>
+   </form>
+   <div class="ok" id="ok"><b>Thank you!</b>I got your message and will reply soon.</div>
+  </div>
+ </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+/* scroll reveal + count-up */
+document.documentElement.classList.add("js");
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){var t=parseFloat(el.dataset.t),d=parseInt(el.dataset.d,10),suf=el.dataset.s||"";
+ if(reduce){el.textContent=t.toFixed(d)+suf;return}
+ var dur=1500,st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3);el.textContent=(e*t).toFixed(d)+suf;if(p<1)requestAnimationFrame(step);else el.textContent=t.toFixed(d)+suf}requestAnimationFrame(step)}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);el.classList.add("in");
+ el.querySelectorAll(".cu").forEach(countUp);if(el.classList.contains("cu"))countUp(el);
+ setTimeout(function(){el.classList.add("done")},1400)})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+function reveal(root){var n=0,last=null;root.querySelectorAll(".sh,.hero>div,.card,.stat,.dn,.vid,.reel,.lane,.ptabs,.cta,.src").forEach(function(el){
+ if(el.classList.contains("rv"))return;var p=el.parentNode;if(p!==last){n=0;last=p}
+ el.classList.add("rv");el.style.setProperty("--d",(Math.min(n,5)*0.09)+"s");n++;io.observe(el)})}
+/* logo lane */
+var items=[["Call of Duty: Warzone Mobile","call-of-duty",30],["Holafly","holafly",34],["Monopoly GO!","monopoly-go",56],["LaceLinks","lacelinks",66],["Diablo IV","diablo-iv",58],["Kilos Gear","kilos-gear",56],["Immerse VR","immerse",34],["TakeDrop","takedrop",34],["Awesome Maps","awesome-maps",50],["LiveXP",null,0],["Zoombinis","zoombinis",52],["DELIBROS",null,0]];
+function setHtml(hidden){var h='<div class="set"'+(hidden?' aria-hidden="true"':'')+'>';items.forEach(function(i){h+='<div class="li">'+(i[1]?'<img class="ll" src="/logos/lane/'+i[1]+'.png" alt="'+i[0]+'" style="--h:'+i[2]+'">':'<span class="lt">'+i[0]+'</span>')+'<span class="st">&#10038;</span></div>'});return h+'</div>'}
+document.getElementById("track").innerHTML=setHtml(false)+setHtml(true)+setHtml(true)+setHtml(true);
+
+/* reels */
+var vids=["livexp-cta2","call-of-duty-warzone-mobile","monopoly-go","diablo-iv","immerse","ugc/nicha-clinic"];
+var rh="";vids.forEach(function(v){rh+='<div class="reel"><video src="/videos/'+v+'.mp4" poster="posters/'+v.split("/").pop()+'.jpg" preload="none" muted loop playsinline></video><span class="pl">&#9654;</span><span class="snd">&#128263;</span></div>'});
+var rl=document.getElementById("reels");rl.innerHTML=rh;
+rl.querySelectorAll(".reel").forEach(function(r){
+ var v=r.querySelector("video"),snd=r.querySelector(".snd"),touch=false;
+ function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});r.classList.add("playing")}
+ function stop(){v.pause();v.currentTime=0;v.muted=true;r.classList.remove("playing","sound");snd.innerHTML="&#128263;"}
+ r.addEventListener("touchstart",function(){touch=true},{passive:true});
+ r.addEventListener("mouseenter",function(){if(!touch)play()});
+ r.addEventListener("mouseleave",function(){if(!touch)stop()});
+ r.addEventListener("click",function(){
+  if(v.paused){v.muted=false;r.classList.add("sound");snd.innerHTML="&#128266;";play();return}
+  v.muted=!v.muted;r.classList.toggle("sound",!v.muted);snd.innerHTML=v.muted?"&#128263;":"&#128266;";
+  if(touch&&v.muted)stop();
+ });
+});
+
+/* sponsored */
+var sp=document.getElementById("sponsored");
+sp.innerHTML=["holafly-fact-myth","holafly-sponsored","jetpac"].map(function(v){return '<div class="reel"><video src="/videos/'+v+'.mp4" poster="posters/'+v+'.jpg" preload="none" muted loop playsinline></video><span class="pl">&#9654;</span><span class="snd">&#128263;</span></div>'}).join("");
+function wireReel(r){
+ var v=r.querySelector("video"),snd=r.querySelector(".snd"),touch=false;
+ function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});r.classList.add("playing")}
+ function stop(){v.pause();v.currentTime=0;v.muted=true;r.classList.remove("playing","sound");snd.innerHTML="&#128263;"}
+ r.addEventListener("touchstart",function(){touch=true},{passive:true});
+ r.addEventListener("mouseenter",function(){if(!touch)play()});
+ r.addEventListener("mouseleave",function(){if(!touch)stop()});
+ r.addEventListener("click",function(){
+  if(v.paused){v.muted=false;r.classList.add("sound");snd.innerHTML="&#128266;";play();return}
+  v.muted=!v.muted;r.classList.toggle("sound",!v.muted);snd.innerHTML=v.muted?"&#128263;":"&#128266;";
+  if(touch&&v.muted)stop();
+ });
+}
+sp.querySelectorAll(".reel").forEach(wireReel);
+
+/* audience donuts */
+var COL=["#B33A2C","#1A1612","#8B6F47","#D98B7F","#C9B79C","#DDD3C4"];
+var D={
+ ig:{gender:[["Women",52],["Men",48]],age:[["18–24",4],["25–34",35],["35–44",32.9],["45–54",16.5],["55+",11.3]],country:[["United States",15],["United Kingdom",9.1],["Poland",8.8],["India",7.2],["Albania",4.8]],lang:[["English",58],["Polish",9.2],["Spanish",4.2]]},
+ tt:{gender:[["Men",70],["Women",30]],age:[["18–24",10.5],["25–34",34.7],["35–44",25.5],["45–54",17.5],["55+",11.8]],country:[["Thailand",29.2],["Albania",11.1],["United States",7],["United Kingdom",5.4],["Germany",2.2]]}
+};
+var T={gender:"Gender",age:"Age",country:"Top countries",lang:"Languages"};
+function other(a){var t=0;a.forEach(function(x){t+=x[1]});var r=Math.round((100-t)*10)/10;return r>0.4?a.concat([["Other",r]]):a}
+function ring(a,key){
+ var data=(key==="country"||key==="lang")?other(a):a,tot=0;data.forEach(function(x){tot+=x[1]});
+ var cx=85,cy=85,Ro=80,Ri=52,ang=-Math.PI/2,sl="",lg="";
+ function pt(r,a){return (cx+r*Math.cos(a)).toFixed(3)+" "+(cy+r*Math.sin(a)).toFixed(3)}
+ data.forEach(function(x,i){var sw=x[1]/tot*2*Math.PI,a0=ang,a1=ang+sw,big=sw>Math.PI?1:0,col=x[0]==="Other"?COL[5]:COL[i%5];
+  var d="M"+pt(Ro,a0)+" A"+Ro+" "+Ro+" 0 "+big+" 1 "+pt(Ro,a1)+" L"+pt(Ri,a1)+" A"+Ri+" "+Ri+" 0 "+big+" 0 "+pt(Ri,a0)+" Z";
+  sl+='<path class="sl" data-i="'+i+'" d="'+d+'" fill="'+col+'"></path>';
+  lg+='<li data-i="'+i+'"><i style="background:'+col+'"></i><span>'+x[0]+'</span><em>'+x[1]+'%</em></li>';ang=a1});
+ var top=data[0];data.forEach(function(x){if(x[0]!=="Other"&&x[1]>top[1])top=x});
+ return '<div class="dn" data-top="'+top[0]+'|'+top[1]+'"><h4>'+T[key]+'</h4><div class="ring"><svg class="d" viewBox="0 0 170 170">'+sl+'</svg><div class="ctr"><b>'+top[1]+'%</b><span>'+top[0]+'</span></div></div><ul class="lg">'+lg+'</ul></div>';
+}
+function render(p){
+ var h="";["gender","age","country","lang"].forEach(function(k){if(D[p][k])h+=ring(D[p][k],k)});
+ var el=document.getElementById("donuts");el.innerHTML=h;
+ el.querySelectorAll(".dn").forEach(function(card){
+  var cb=card.querySelector(".ctr b"),cs=card.querySelector(".ctr span"),t=card.getAttribute("data-top").split("|");
+  function on(i){card.classList.add("hov");card.querySelectorAll("[data-i]").forEach(function(n){n.classList.toggle("act",n.getAttribute("data-i")==i)});
+   var li=card.querySelector('li[data-i="'+i+'"]');cb.textContent=li.querySelector("em").textContent;cs.textContent=li.querySelector("span").textContent}
+  function off(){card.classList.remove("hov");card.querySelectorAll(".act").forEach(function(n){n.classList.remove("act")});cb.textContent=t[1]+"%";cs.textContent=t[0]}
+  card.querySelectorAll("[data-i]").forEach(function(n){var i=n.getAttribute("data-i");n.addEventListener("mouseenter",function(){on(i)});n.addEventListener("click",function(){on(i)});n.addEventListener("mouseleave",off)});
+ });
+}
+document.querySelectorAll(".ptab").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".ptab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+ document.getElementById("hint").classList.add("gone");render(b.getAttribute("data-p"));reveal(document)})});
+render("ig");
+reveal(document);
+
+/* contact form -> Formspree */
+var form=document.getElementById("kitform");
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ var err=document.getElementById("err");err.style.display="none";
+ if(!form.checkValidity()){form.reportValidity();return}
+ var btn=document.getElementById("send");btn.disabled=true;btn.textContent="Sending…";
+ fetch("https://formspree.io/f/mjgzbqpo",{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}})
+ .then(function(r){if(r.ok){form.style.display="none";document.getElementById("ok").style.display="block"}else throw 0})
+ .catch(function(){err.style.display="block";btn.disabled=false;btn.textContent="Send inquiry"});
+});
+})();
+</script>
+</body>
+</html>

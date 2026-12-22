@@ -261,6 +261,21 @@ export default function SponsoredContentSection() {
             <SocialHandle handle="@nomadicmarta · Instagram" imageSrc="/images/instagram-profile.png" href="https://instagram.com/nomadicmarta" />
             <SocialHandle handle="@nomadicmarta · TikTok" imageSrc="/images/tiktok-profile.png" href="https://tiktok.com/@nomadicmarta" />
           </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.75 }}
+            style={{ marginTop: 26 }}
+          >
+            <a
+              href="/media-kit/"
+              className="transition-colors duration-200 hover:!bg-[#1A1612]"
+              style={{ display: "inline-block", background: "#B33A2C", color: "#FAF6F0", fontSize: 14, fontWeight: 600, letterSpacing: "0.03em", padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}
+            >
+              {t("ugc.mediaKit", locale)} →
+            </a>
+          </motion.p>
         </Plaque>
       </div>
     </section>

@@ -51,3 +51,18 @@
 .pulse-ring {
   animation: pulse-ring 2s ease-out infinite;
 }
+
+/* UGC brand lane: right-to-left marquee */
+@keyframes brand-lane {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.brand-lane-track { animation: brand-lane 45s linear infinite; }
+.brand-lane:hover .brand-lane-track { animation-play-state: paused; }
+.brand-lane-logo { height: calc(var(--h) * 0.7px); width: auto; }
+@media (min-width: 768px) {
+  .brand-lane-logo { height: calc(var(--h) * 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-lane-track { animation: none; }
+}

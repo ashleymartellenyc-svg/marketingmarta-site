@@ -7,11 +7,12 @@ import CustomCursor from "@/components/CustomCursor";
 import LangAttribute from "@/components/LangAttribute";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://themarketingmarta.com"),
   title: "The Marketing Marta — Performance Creative Strategist for Apps & Startups",
   description:
     "Freelance performance creative strategist helping apps, SaaS, and growth-stage startups turn paid social into a real growth channel.",
   openGraph: {
-    images: [{ url: "/og-blank.png", width: 1, height: 1 }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "The Marketing Marta" }],
   },
 };
 
