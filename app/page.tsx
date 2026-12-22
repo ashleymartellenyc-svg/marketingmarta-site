@@ -247,35 +247,28 @@ export default function Home() {
             {t("home.role", locale)}
           </motion.p>
 
-          <h1 className="font-sans font-bold text-display-xl text-ink leading-tight mb-8" style={{ fontSize: "clamp(1.2rem, 6vw, 4.5rem)" }}>
-            <span className="block md:max-w-[75%]">
-              {heroWords1.map((word, i) => (
+          <h1 aria-label={heroFull.replace("\n", " ")} className="font-sans font-bold text-display-xl text-ink leading-tight mb-8 text-[clamp(1.2rem,6vw,4.5rem)] md:text-[clamp(2.4rem,4.2vw,4.5rem)]">
+            {/* Invisible float: the headline wraps along its diagonal edge, so lines shorten gradually toward the phone */}
+            <span
+              aria-hidden="true"
+              className="hidden md:block float-right"
+              style={{ width: "100%", height: "6.3em", shapeOutside: "polygon(100% 0, 100% 100%, 30% 100%)", shapeMargin: "0.15em" }}
+            />
+            {[...heroWords1, ...heroWords2].flatMap((word, i) => {
+              // Let hyphenated words break after the hyphen so lines can fill the width
+              const parts = word.includes("-") ? word.split("-").map((p, k, arr) => (k < arr.length - 1 ? p + "-" : p)) : [word];
+              return parts.map((part, k) => (
                 <motion.span
-                  key={i}
+                  key={`${i}-${k}`}
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, delay: 0.2 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block mr-[0.22em]"
+                  className={`inline-block ${k === parts.length - 1 ? "mr-[0.22em]" : ""}`}
                 >
-                  {word}
+                  {part}
                 </motion.span>
-              ))}
-            </span>
-            {heroWords2.length > 0 && (
-              <span className="block md:max-w-[65%]">
-                {heroWords2.map((word, i) => (
-                  <motion.span
-                    key={`b${i}`}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.2 + (heroWords1.length + i) * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                    className="inline-block mr-[0.22em]"
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </span>
-            )}
+              ));
+            })}
           </h1>
 
           <motion.p
