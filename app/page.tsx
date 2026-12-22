@@ -230,13 +230,13 @@ export default function Home() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="hidden md:block"
-          style={{ position: "absolute", right: 0, top: "50%", transform: "translateY(-50%)", width: "56%", zIndex: 0 }}
+          style={{ position: "absolute", right: "-11%", top: "6%", bottom: "10%", width: "56%", zIndex: 0 }}
         >
-          <HeroAnimation />
+          <HeroAnimation fit />
         </motion.div>
 
         {/* Text — in front of video */}
-        <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ position: "relative", zIndex: 1, containerType: "inline-size" }}>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -247,12 +247,12 @@ export default function Home() {
             {t("home.role", locale)}
           </motion.p>
 
-          <h1 aria-label={heroFull.replace("\n", " ")} className="font-sans font-bold text-display-xl text-ink leading-tight mb-8 text-[clamp(1.2rem,6vw,4.5rem)] md:text-[clamp(2.4rem,4.2vw,4.5rem)]">
+          <h1 aria-label={heroFull.replace("\n", " ")} className="font-sans font-bold text-display-xl text-ink leading-tight mb-8 text-[clamp(1.2rem,6vw,4.5rem)] md:text-[clamp(2.2rem,5.3cqw,4.5rem)]">
             {/* Invisible float: the headline wraps along its diagonal edge, so lines shorten gradually toward the phone */}
             <span
               aria-hidden="true"
               className="hidden md:block float-right"
-              style={{ width: "100%", height: "6.3em", shapeOutside: "polygon(100% 0, 100% 100%, 30% 100%)", shapeMargin: "0.15em" }}
+              style={{ width: "100%", height: "7.4em", shapeOutside: "polygon(100% 0, 100% 100%, 38% 100%)", shapeMargin: "0.15em" }}
             />
             {[...heroWords1, ...heroWords2].flatMap((word, i) => {
               // Let hyphenated words break after the hyphen so lines can fill the width

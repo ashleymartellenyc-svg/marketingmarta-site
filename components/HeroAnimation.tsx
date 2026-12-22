@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function HeroAnimation() {
+export default function HeroAnimation({ fit = false }: { fit?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -20,7 +20,8 @@ export default function HeroAnimation() {
       style={{
         display: "block",
         width: "100%",
-        height: "auto",
+        height: fit ? "100%" : "auto",
+        objectFit: fit ? "contain" : undefined,
       }}
     />
   );
